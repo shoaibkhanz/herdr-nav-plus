@@ -7,9 +7,10 @@
 " Load only ONE herdr navigation editor map. From your vimrc:
 "   source /path/to/herdr-nav-plus/editor/vim.vim
 "
-" In the Herdr desktop app (herdr-app, $HC_TERMINAL_ID) the edge asks it to focus
-" the neighbouring pane (`herdr-app do pane.go`); its nav-keys mod hands the
-" chord to Vim in the first place.
+" In the Herdr desktop app (herdr-app, $HC_TERMINAL_ID) the edge asks emergence's
+" nav-keys mod to move (`herdr-app do nav-keys.edge-<dir>`: the neighbouring pane,
+" and at the left edge on to Spaces in the sidebar), or, without it, Herdr itself
+" (`herdr-app do pane.go`). nav-keys hands the chord to Vim in the first place.
 "
 " Only active inside a herdr pane (guards on $HERDR_PANE_ID or $HC_TERMINAL_ID).
 
@@ -19,7 +20,10 @@ endif
 
 function! s:Cross(dir) abort
   if !empty($HC_TERMINAL_ID)
-    call system('herdr-app do pane.go --direction ' . a:dir)
+    call system('herdr-app do nav-keys.edge-' . a:dir)
+    if v:shell_error " no nav-keys loaded
+      call system('herdr-app do pane.go --direction ' . a:dir)
+    endif
     return
   endif
   let l:herdr = empty($HERDR_BIN_PATH) ? 'herdr' : $HERDR_BIN_PATH
