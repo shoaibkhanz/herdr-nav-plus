@@ -178,9 +178,11 @@ The `edge-*` actions skip the Vim-forward step, so the chord never bounces back
 into Vim.
 
 Both maps also work in the Herdr desktop app (`herdr-app`): there, at a
-split edge, it runs `herdr-app do pane.go` to focus the neighbouring pane (no
-workspace walk). The app's `nav-keys` mod, from
-[emergence](https://github.com/shoaibkhanz/emergence), hands the chord to the editor.
+split edge, they run `herdr-app do nav-keys.edge-<dir>`, which focuses the
+neighbouring pane and, at the left edge, Spaces in the sidebar (no workspace
+walk). The `nav-keys` mod, from [emergence](https://github.com/shoaibkhanz/emergence),
+also hands the chord to the editor; without it the maps fall back to
+`herdr-app do pane.go`.
 
 ### Pass-through for other full-screen TUIs
 
